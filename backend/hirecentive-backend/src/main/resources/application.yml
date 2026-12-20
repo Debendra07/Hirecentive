@@ -1,0 +1,42 @@
+
+spring:
+  application:
+    name: hirecentive-backend
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/hirecentive_db}
+    username: hirecentive_app
+    password: "Spidy@07"
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  data:
+    web:
+      pageable:
+        max-page-size: 100
+
+server:
+  port: 8081
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+hirecentive:
+  verification:
+    scheduler:
+      fixed-delay: 900000
+      batch-size: 50

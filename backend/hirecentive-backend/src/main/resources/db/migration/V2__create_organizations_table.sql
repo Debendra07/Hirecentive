@@ -1,0 +1,13 @@
+CREATE TABLE organizations (
+    id  BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR(200) NOT NULL,
+    code VARCHAR(50) NOT NULL UNIQUE,
+    email_domain VARCHAR(150),
+    status VARCHAR(20) NOT NULL DEFAULT 'ACTIVE',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    update_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT chk_organization_status CHECK (status IN ('ACTIVE', 'INACTIVE', 'SUSPENDED'))
+);
+
+CREATE INDEX idx_organizations_status
+    ON organizations(status);
