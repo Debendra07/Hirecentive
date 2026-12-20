@@ -1,5 +1,4 @@
-@'
-# IntelliJ IDEA
+﻿# IntelliJ IDEA
 .idea/
 *.iml
 
@@ -19,4 +18,3 @@ logs/
 .DS_Store
 Thumbs.db
 Desktop.ini
-'@ | Set-Content .gitignore
